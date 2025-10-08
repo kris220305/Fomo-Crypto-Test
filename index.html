@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cryptosiders — Tes FOMO Crypto</title>
+  <meta name="description" content="Kuesioner untuk mengukur tingkat FOMO dalam investasi crypto disertai tampilan dan animasi bertema crypto futuristik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-Yc7h7Jxak9c8MI6jkvqv2Q4QZtZ8Z3BqT2bFfCQbRb6n2+8pZny8eJSPkOEKWgPpK5M/aM3z9qXkY3b4dQ2L0A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header class="header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Beranda Cryptosiders">
+        <img src="logo.png" class="logo" alt="Logo Cryptosiders">
+        <span class="brand-text">Cryptosiders</span>
+      </a>
+      <div class="right-ctrls">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav">
+          <span class="bar"></span>
+        </button>
+      </div>
+      <nav id="nav" class="nav">
+        <a href="#hero">Home</a>
+        <a href="#quiz">FOMO Test</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="float-icons">
+    <div class="coin btc" aria-hidden="true">₿</div>
+    <div class="coin eth" aria-hidden="true">Ξ</div>
+    <div class="coin sol" aria-hidden="true">◎</div>
+  </div>
+
+  <section id="hero" class="hero reveal">
+    <div class="wrap hero-grid">
+      <div class="hero-copy glass">
+        <h1><span class="grad">Cek FOMO</span> Biar Nggak <span class="underline">Ketinggalan Akal</span></h1>
+        <p class="muted">Jawab 9 pertanyaan singkat untuk mengetahui tingkat FOMO kamu saat berinvestasi crypto. Hasilnya membantu tetap rasional—bukan emosional.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quiz">Mulai Test</a>
+          <a class="btn btn-ghost" href="#about">Pelajari Dulu</a>
+        </div>
+        <div class="mini-stats">
+          <div class="stat">
+            <div class="num" id="preview-score">0</div>
+            <div class="lbl">Skor contoh</div>
+          </div>
+          <div class="stat">
+            <div class="num">9</div>
+            <div class="lbl">Pertanyaan</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-anim glass">
+        <canvas id="priceChart" width="600" height="340" aria-label="Animasi harga dummy"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="section reveal">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Form <span class="grad">FOMO</span></h2>
+        <p class="muted">Pilih salah satu opsi pada setiap pernyataan.</p>
+      </header>
+
+      <div class="note glass">
+        <strong>Skala jawaban:</strong>
+        <ul>
+          <li><b>STS</b> = Sangat tidak sesuai / tidak pernah</li>
+          <li><b>TS</b> = Tidak terlalu sesuai / kadang-kadang</li>
+          <li><b>SS</b> = Cukup sesuai / lumayan sering</li>
+          <li><b>S</b> = Sangat sesuai / sering sekali</li>
+        </ul>
+      </div>
+
+      <form id="fomo-form" class="card glass tilt">
+        <div class="q"><p>Saya merasa ketinggalan informasi tentang pasar crypto.</p><div class="scale" data-name="q1"></div></div>
+        <div class="q"><p>Saya merasa tertinggal mengikuti pasar crypto dibandingkan orang lain.</p><div class="scale" data-name="q2"></div></div>
+        <div class="q"><p>Saya khawatir melewatkan kejadian penting di pasar crypto.</p><div class="scale" data-name="q3"></div></div>
+        <div class="q"><p>Saya takut kehilangan peluang yang orang lain dapatkan di pasar crypto.</p><div class="scale" data-name="q4"></div></div>
+        <div class="q"><p>Saya merasa bersalah saat melewatkan peluang investasi di crypto.</p><div class="scale" data-name="q5"></div></div>
+        <div class="q"><p>Saya terus memikirkan peluang crypto yang sudah terlewat.</p><div class="scale" data-name="q6"></div></div>
+        <div class="q"><p>Saya merasa orang lain puas dengan peluang yang mereka dapatkan di pasar crypto.</p><div class="scale" data-name="q7"></div></div>
+        <div class="q"><p>Saya ingin bisa ikut memahami obrolan orang lain soal pasar crypto.</p><div class="scale" data-name="q8"></div></div>
+        <div class="q"><p>Saat sedang liburan, saya tetap memantau pasar crypto.</p><div class="scale" data-name="q9"></div></div>
+
+        <div class="actions">
+          <button type="button" id="calc" class="btn btn-primary wide glow">Lihat Hasil</button>
+          <button type="button" id="share" class="btn btn-ghost wide">Share Skor</button>
+          <button type="button" id="downloadPdf" class="btn btn-ghost wide">Download PDF</button>
+        </div>
+
+        <div id="result" class="result card glass">
+          <div class="result-grid">
+            <div>
+              <h3>Skor Anda</h3>
+              <div class="big" id="score">0</div>
+              <div class="muted">Persentase: <span id="scorePct">0,00%</span></div>
+            </div>
+            <div>
+              <h3>Tingkat</h3>
+              <div id="level" class="tag">—</div>
+            </div>
+          </div>
+          <p id="desc" class="muted"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <aside id="shareSheet" class="sheet" aria-hidden="true">
+    <div class="sheet-body">
+      <div class="share-card">
+        <header class="share-header">
+          <img src="logo.png" class="share-logo" alt="Logo">
+          <div>
+            <div class="share-title">Cryptosiders</div>
+            <div class="share-sub">Hasil FOMO Anda</div>
+          </div>
+        </header>
+        <div class="share-center">
+          <div class="share-percent" id="sharePercent">+0,00%</div>
+          <div class="share-badge">FOMO</div>
+        </div>
+        <footer class="share-footer">
+          <div class="share-meta">Dibagikan sekarang</div>
+        </footer>
+      </div>
+      <div class="sheet-actions">
+        <button id="nativeShare" class="btn btn-primary wide">Bagikan ke…</button>
+        <button id="closeShare" class="btn btn-ghost wide">Tutup</button>
+      </div>
+    </div>
+  </aside>
+
+  <section id="about" class="section reveal">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Tentang <span class="grad">Aplikasi</span></h2>
+      </header>
+      <div class="card glass">
+        <p>Alat ini membantu mengukur kecenderungan <em>Fear of Missing Out (FOMO)</em> ketika berinvestasi crypto.
+        Hasilnya bukan diagnosis psikologis, melainkan panduan edukasi untuk meningkatkan disiplin, manajemen risiko,
+        dan pengambilan keputusan yang berbasis data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section reveal">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>Kontak</h2>
+      </header>
+      <div class="card glass">
+        <p>Butuh kustomisasi? Email kami:
+          <a href="mailto:rsh.cryptosiders@gmail.com">rsh.cryptosiders@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap small">
+      <p>© 2025 Cryptosiders • Edukasi investasi crypto tanpa FOMO</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
